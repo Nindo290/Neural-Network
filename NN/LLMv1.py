@@ -1,5 +1,12 @@
 import random
 import ast
+import os
+from pathlib import Path
+
+os.chdir(r"C:\Users\olegb\Documents\Viktor\Python\NeuralNetworkFiles\NN\Neural-Network\NN")
+
+print(Path.cwd())          # current working directory
+print(Path("TokenText.txt").exists())
 
 t = 0
 weightdecay = 0.001
@@ -19,12 +26,13 @@ dataO = []
 
 
 def Tokanisation():
-    with open("TokenText.txt") as f:
+    with open("TokenText.txt", "r") as f:
         Tokentext = f.read()
-        print(Tokentext)
-        for i in range(len(Tokentext)):
-            with open("Tokens.txt") as t:
-                t.write(Tokentext[i])
+        print(Tokentext, len(Tokentext))
+        with open("Tokens.txt", "w") as t:
+            for i in Tokentext:
+                t.write(i + "\n")
+            
 
 if input("Tokenize? ") == str("1"):
     Tokanisation()
