@@ -25,17 +25,37 @@ dataI = []
 dataO = []
 
 
+tokenLookup = {}
+embeddingsize = 2
+tokenVectors = []
+
 def Tokanisation():
+    seenTokens = []
     with open("TokenText.txt", "r") as f:
         Tokentext = f.read()
-        print(Tokentext, len(Tokentext))
         with open("Tokens.txt", "w") as t:
             for i in Tokentext:
-                t.write(i + "\n")
-            
+                if i not in seenTokens and i not in "\r\n":
+                    seenTokens.append(i)
+                    t.write(i + "\n")
+
+def TokenEmbedding():
+    with open("Tokens.txt", "r") as f:
+        tokens = [line.rstrip("\r\n") for line in f]
+        for i in range(len(tokens)):
+            tokenLookup[i] = tokens[i]
+    idk = []
+    for j in range(len(tokenLookup)):
+        for k in range(embeddingsize):
+            idk.append(random.uniform(-0.1, 0.1))
+        tokenVectors.append(idk)
+        idk = []
+    print(tokenVectors)
+    
 
 if input("Tokenize? ") == str("1"):
     Tokanisation()
+    TokenEmbedding()
 
 
 if input("load from Save.txt (only if in current directory) (y/n): ") == "y":
