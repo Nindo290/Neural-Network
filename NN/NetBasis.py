@@ -18,18 +18,6 @@ dataI = []
 dataO = []
 
 
-def Tokanisation():
-    with open("TokenText.txt") as f:
-        Tokentext = f.read()
-        print(Tokentext)
-        for i in range(len(Tokentext)):
-            with open("Tokens.txt") as t:
-                t.write(Tokentext[i])
-
-if input("Tokenize? ") == str("1"):
-    Tokanisation()
-
-
 if input("load from Save.txt (only if in current directory) (y/n): ") == "y":
     global data
     with open("Save.txt", "r", encoding="utf-8") as f:
