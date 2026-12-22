@@ -31,6 +31,10 @@ if input("load from Save.txt (only if in current directory) (y/n): ") == "y":
         train = 1
         dataI = ast.literal_eval(data[3].strip())
         dataO = ast.literal_eval(data[4].strip())
+        mW = ast.literal_eval(data[5].strip())
+        mB = ast.literal_eval(data[6].strip())
+        vW = ast.literal_eval(data[7].strip())
+        vB = ast.literal_eval(data[8].strip())
 else:
     ContentOfLayers = []
     layers = int(input("Number of layers: "))
@@ -82,6 +86,16 @@ def tanh(x):
     e_x = e**x
     e_mx = e**(-x)
     return (e_x - e_mx)/(e_x + e_mx)
+
+def Tokanisation():
+    with open("TokenText.txt") as f:
+        Tokentext = f.read()
+        print(Tokentext)
+        for i in range(len(Tokentext)):
+            with open("Tokens.txt") as t:
+                t.write(Tokentext[i])
+
+
 
 def ForwardPass():
     lokal = layers
@@ -216,6 +230,8 @@ elif mode == 1:
                 t+=1
             Backpropagation()
             update = 0
+            if epochs < 0.00001:
+                break
             
         if weightCount < 1500:
             if u % 100 == 0:
@@ -245,4 +261,9 @@ if input("SAVE?(y/n)(only y if file Save.txt is in current directory)") == "y":
         f.write(f"{bias}\n")
         f.write(f"{dataI}\n")
         f.write(f"{dataO}\n")
+        f.write(f"{mW}\n")
+        f.write(f"{mB}\n")
+        f.write(f"{vW}\n")
+        f.write(f"{vB}\n")
+        
         
